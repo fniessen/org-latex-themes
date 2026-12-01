@@ -39,6 +39,7 @@
 % sudo tlmgr install bigfoot
 % sudo tlmgr install ucs
 % sudo tlmgr install wrapfig
+% sudo tlmgr install fvextra
 
 
 %* Options
@@ -810,6 +811,21 @@
 % verbatim with URL-sensitive line breaks (intended for email addresses,
 % hypertext links, directories/paths, etc.)
 \RequirePackage[obeyspaces,spaces]{url} % allows spaces as part of file names
+\RequirePackage{fvextra}
+
+% Keep long inline verbatim text within the line width.
+\fvset{%
+  breaklines=true,
+  breakafter={/_-.},
+  breakanywhere=true,
+  breaksymbolleft={},
+  breaksymbolright={},
+  breakaftersymbolpre={},
+  breakaftersymbolpost={},
+  breakanywheresymbolpre={},
+  breakanywheresymbolpost={}}
+\renewcommand{\FancyVerbFormatInline}[1]{{\small#1}}
+\let\verb\Verb
 
 \ifxetex
     \urlstyle{sf}

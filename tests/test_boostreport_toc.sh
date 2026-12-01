@@ -33,6 +33,7 @@ cat > "$WORK_DIR/toc-regression.tex" <<'EOF'
 \subsubsection*{Unnumbered level four}
 \addcontentsline{toc}{subsubsection}{Unnumbered level four}
 Content.
+\noindent\verb|LongPathStart/webcentral-ar-rsr-api/src/test/java/com/aremis/api/rsr/model/plugin/ServiceProviderGetNewRequestsTestWithAnExceptionallyLongUnbrokenFileNameToForceCharacterLevelLineWrapping.java/LongPathEnd|
 \clearpage
 \begin{landscape}
 \chapter*{ChapterProbe}
@@ -78,6 +79,17 @@ for pass in 1 2; do
         exit 1
     fi
 done
+
+pdftotext -layout "$WORK_DIR/toc-regression.pdf" "$WORK_DIR/toc-regression-layout.txt"
+long_path=LongPathStart/webcentral-ar-rsr-api/src/test/java/com/aremis/api/rsr/model/plugin/ServiceProviderGetNewRequestsTestWithAnExceptionallyLongUnbrokenFileNameToForceCharacterLevelLineWrapping.java/LongPathEnd
+start_line=$(grep -nF 'LongPathStart' "$WORK_DIR/toc-regression-layout.txt" | cut -d: -f1)
+end_line=$(grep -nF 'LongPathEnd' "$WORK_DIR/toc-regression-layout.txt" | cut -d: -f1)
+if [[ -z $start_line || -z $end_line || $start_line == "$end_line" ]] ||
+   ! tr -d '[:space:]' < "$WORK_DIR/toc-regression-layout.txt" |
+       grep -Fq "$long_path"; then
+    printf 'Expected a long inline path to wrap while preserving its full text.\n' >&2
+    exit 1
+fi
 
 cat > "$WORK_DIR/orphan-heading.tex" <<'EOF'
 \documentclass{boostreport}
